@@ -1,0 +1,12 @@
+# ffmpeg binaries: download them yourself (see README)
+bin/*
+!bin/README.txt
+
+# working folders
+input/
+output/
+*.partial.*
+
+__pycache__/
+*.pyc
+*.sw?

@@ -1,0 +1,227 @@
+# 2_subtitle_words.txt - filtervid's second pass: words cleaned in the subtitles only.
+#
+# These words never cause muting.  They are cleaned only in subtitle lines that
+# 1_mute_words.txt already caught, i.e. the lines that appear on screen, after
+# 1_mute_words.txt has done its work.  Same syntax as 1_mute_words.txt (see its header):
+#   phrase|replacement|another   ^phrase   (context) phrase   {a,b}   *word*
+# Entries are tried in file order and the first match wins: longer phrases first.
+#
+# Rule of thumb: what family TV of the 1980s-90s could say stays.  Cleaned here:
+# religious oaths, "ass" and its compounds, "bitch", "cunt".  "damn", "hell",
+# "crap", "dick", "prick", "bastard", slurs and other insults are left alone.
+
+# ============================================================ goddamn -> damn
+goddamn it|damn it
+goddamnit|dammit
+goddammit|dammit
+goddam it|damn it
+god damn it|damn it
+god dammit|dammit
+god-damn it|damn it
+goddamned|damned
+god damned|damned
+god-damned|damned
+goddamn|damn
+goddam|damn
+god damn|damn
+god-damn|damn
+
+# ============================================================ Jesus, Christ
+jesus h. christ|for crying out loud
+jesus h christ|for crying out loud
+jesus christ almighty|good grief
+jesus ever-loving christ|for crying out loud
+oh, jesus christ|oh, for crying out loud
+oh jesus christ|oh, for crying out loud
+jesus christ|for crying out loud
+jesus, mary and joseph|good grief
+christ almighty|good grief
+christ on a cracker|good grief
+sweet jesus|good grief
+holy christ|holy cow
+holy jesus|holy cow
+thank christ|thank goodness
+thank jesus|thank goodness
+swear to christ|swear
+swear to jesus|swear
+for christ's sake|for goodness' sake
+for christ's sakes|for goodness' sake
+for christ sake|for goodness' sake
+for chrissake|for goodness' sake
+for chrissakes|for goodness' sake
+oh, jesus|oh, man
+oh jesus|oh man
+oh, christ|oh, man
+oh christ|oh man
+ah, jesus|ah, man
+ah, christ|ah, man
+aw, jesus|aw, man
+aw, christ|aw, man
+# after a comma it's usually someone talking to Jesus: "Heck yeah, Jesus!"
+(,) jesus!|Jesus!
+(,) jesus.|Jesus.
+(,) jesus?|Jesus?
+^jesus...|good grief...
+^jesus…|good grief…
+^jesus!|good grief!
+^jesus.|good grief.
+^jesus,|man,
+^jesus?|seriously?
+^christ...|good grief...
+^christ!|good grief!
+^christ.|good grief.
+^christ,|man,
+^christ?|seriously?
+
+# ============================================================ God
+oh, my god|oh, my gosh
+oh my god|oh my gosh
+oh, god|oh, man
+oh god|oh man
+ah, god|ah, man
+aw, god|aw, man
+oh, dear god|oh, good grief
+good god|good grief
+dear god|good grief
+god almighty|good grief
+sweet god|good grief
+holy god|holy cow
+my god!|my goodness!
+my god.|my goodness.
+my god,|my goodness,
+my god?|my goodness?
+^my god|my goodness
+# after a comma it's usually someone talking to God: "Get lost, God!"
+(,) god!|God!
+(,) god.|God.
+(,) god?|God?
+^god!|good grief!
+^god.|good grief.
+^god,|man,
+thank god|thank goodness
+thank the gods|thank goodness
+swear to god|swear
+swear on god|swear
+for god's sake|for goodness' sake
+for god's sakes|for goodness' sake
+for god sakes|for goodness' sake
+for god sake|for goodness' sake
+for the love of god|for crying out loud
+in god's name|in heaven's name
+what in god's name|what in the world
+god only knows|who knows
+god knows|who knows
+lord knows|who knows
+god help us|heaven help us
+god help me|heaven help me
+god help you|heaven help you
+god help him|heaven help him
+god help her|heaven help her
+god help them|heaven help them
+god forbid|heaven forbid
+
+# ============================================================ ass
+kiss my ass|get lost
+kiss my bitch ass|get lost
+your bitch ass|your sorry butt
+my bitch ass|my sorry butt
+his bitch ass|his sorry butt
+her bitch ass|her sorry butt
+their bitch ass|their sorry butt
+bitch ass|sorry butt
+bitch-ass|sorry
+pain in the ass|pain in the neck
+pain in my ass|pain in my neck
+kiss-ass|suck-up
+kiss ass|suck up
+ass-kisser|suck-up
+ass kisser|suck-up
+ass-kissing|sucking up
+ass-kicking|butt-kicking
+ass kicking|butt-kicking
+kick-ass|awesome
+kick ass|kick butt
+kicks ass|kicks butt
+kicked ass|kicked butt
+kicking ass|kicking butt
+haul ass|hurry
+hauling ass|hurrying
+half-assed|half-baked
+half assed|half-baked
+ass-backwards|backwards
+smartass|wiseguy
+smart-ass|wiseguy
+smart ass|wiseguy
+smartasses|wiseguys
+jackasses|bozos
+jackass|bozo
+dumbasses|dummies
+dumb-asses|dummies
+dumbass|dummy
+dumb-ass|dummy
+dumb ass|dummy
+a badass|a tough guy
+badasses|tough guys
+badass|awesome
+bad-ass|awesome
+assholes|jerks
+asshole|jerk
+ass-hole|jerk
+assh*le|jerk
+asshats|jerks
+asshat|jerk
+assface|jerk
+an ass|a jerk
+you ass|you jerk
+what's his ass|what's his name
+what's-his-ass|what's-his-name
+my ass!|my foot!
+your ass|your butt
+his ass|his butt
+her ass|her butt
+their ass|their butt
+our ass|our butt
+my ass|my butt
+asses|butts
+-ass|
+ass|butt
+
+# ============================================================ bitch
+son of a bitch|son of a gun
+son-of-a-bitch|son-of-a-gun
+sonofabitch|son of a gun
+sons of bitches|sons of guns
+sons a bitches|sons of guns
+bitch-slapped|slapped
+bitch-slap|slap
+bitch slap|slap
+bitch, please|please
+life's a bitch|life's tough
+stop bitching|stop complaining
+quit bitching|quit complaining
+bitching about|complaining about
+bitchin' about|complaining about
+bitched about|complained about
+bitches about|complains about
+bitch about|complain about
+bitchin'|awesome
+bitching|complaining
+bitched|complained
+bitchy|snippy
+my bitch|my lackey
+your bitch|your lackey
+his bitch|his lackey
+her bitch|her lackey
+a bitch to|a pain to
+a bitch|a pain
+bitches|jerks
+bitch|jerk
+
+# ============================================================ cunt
+cunty|nasty
+cunts|scumbags
+cunt|scumbag
+
+# ============================================================ safety net
+*bitch*|****
+*cunt*|****

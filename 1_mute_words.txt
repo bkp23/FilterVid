@@ -1,0 +1,639 @@
+# 1_mute_words.txt - filtervid's first pass: words that cause muting
+#
+#   phrase|replacement     replace the phrase
+#   phrase|one|two|three   pick one at random (the same pick within a subtitle line)
+#   phrase|                delete the phrase ("It's fucking great" -> "It's great")
+#   ^phrase|...            only at the start of a sentence or clause ("Shit!" but not "this shit")
+#   *word*|...             catch-all: any word containing "word"
+#   (word) phrase|...      "word" must come just before the phrase, but only the phrase is replaced
+#   phrase (word)|...      same, for a word just after the phrase
+#   {one,two} phrase|...   alternatives: one line for "one phrase" and "two phrase"
+#
+# Entries are tried top to bottom and the first match wins, so:
+#   1. Put a longer phrase before the shorter phrases it contains ("fuck off" before "fuck").
+#   2. A phrase that starts earlier in the line wins over one that starts later, whatever
+#      the order: "gonna shit" would beat "shit on" in "gonna shit on it", so it needs its
+#      own "gonna shit on" entry above it.
+# Capitalization ("What the" / "WHAT THE") and apostrophe style are carried over automatically.
+# Every line that gets changed is also muted in the video, then cleaned again by
+# 2_subtitle_words.txt.
+
+# ============================================================ "the fuck"
+{da,tha} fuck|da heck
+what the actual fuck|what in the world
+the actual fuck|the heck
+what the fucking fuck|what the heck
+but what the fuck|but what the heck
+what the fuck|what the heck
+shut the fuck up|shut up
+fuck the fuck off|get lost
+the fuck up|up
+the fuck out|out
+the fuck off|off
+the fuck away|away
+the fuck back|back
+the fuck down|down
+the fuck over|over
+the fuck in|in
+the fuck on|on
+the fuck you|the heck you
+the fuck|the heck
+
+# ============================================================ set phrases
+jesus fucking christ|for crying out loud
+thank fucking christ|thank goodness
+thank fucking god|thank goodness
+for fuck's sakes|for goodness' sake
+thank fuck|thank goodness
+{fuck buddy,fuck-buddy}|fling
+{fuck buddies,fuck-buddies}|flings
+{a fucksight,a fuck-sight,a fuck sight}|a whole lot
+seen fuck all|seen squat
+{fuck-all,fuckall}|zero
+^fuck all. (not)|zilch.
+the living fuck out of|the living daylights out of
+the living {fucking,fuckin'} shit|the living daylights
+the living shit|the living daylights
+{eye-fucking,eye fucking}|ogling
+{eye-fuck,eye fuck}|ogle
+{fuckups,fuck-ups}|screwups
+two fucks|two hoots
+^fuck wrong with|what's wrong with
+fuck {know,knows}|heck knows
+fuck me running|well, I'll be
+for fuck's sake|for goodness' sake
+for fucks sake|for goodness' sake
+for fuck sake|for goodness' sake
+fuck's sake|goodness' sake
+holy fucking shit|holy cow
+holy fuck|holy cow
+fuckin' a.|heck yeah.
+fuckin' a!|heck yeah!
+fucking a.|heck yeah.
+fucking a!|heck yeah!
+give a flying fuck|care one bit
+gives a flying fuck|cares one bit
+give a single fuck|care one bit
+give a fuck|care
+gives a fuck|cares
+giving a fuck|caring
+gave a fuck|cared
+given a fuck|cared
+fucks given|cares given
+as fuck|as can be
+jesus fuck|jeez
+worth a fuck|worth anything
+worth a shit|worth anything
+few fucks|few cares
+two shits|two hoots
+two-shits|two-hoots
+abso-fucking-lutely|absolutely
+fan-fucking-tastic|fantastic
+un-fucking-believable|unbelievable
+unfuckingbelievable|unbelievable
+in-fucking-credible|incredible
+
+# ============================================================ fuck you / fuck off
+fuck you's|Get Lost's
+fuck yous|insults
+I'll fuck you up|I'll mess you up
+I'll fuck you|I'll sleep with you
+fuck you up|mess you up
+fuck you for|you're awful for
+fuck you, too|right back at you
+fuck you too|right back at you
+go fuck yourselves|get lost
+go fuck yourself|get lost
+fuck yourselves|get lost
+fuck yourself|get lost
+you fuck me|you cross me
+you fucked me|you sold me out
+fuck you|get lost
+fuck ya|get lost
+fuck off|get lost
+fucking off|running off
+fuckin' off|running off
+fucked off|ran off
+fucks off|runs off
+
+# ============================================================ messing up / with / around
+fuck it up|mess it up
+fucked it all up|messed it all up
+fucked it up|messed it up
+fucking it up|messing it up
+fucks it up|messes it up
+fuck everything up|mess everything up
+fucked everything up|messed everything up
+fucking everything up|messing everything up
+fucks everything up|messes everything up
+fuck this up|mess this up
+fucked this up|messed this up
+fucking this up|messing this up
+fucking him up|messing him up
+fucking her up|messing her up
+fucked him up|messed him up
+fucked her up|messed her up
+fucking up|messing up
+fuckin' up|messing up
+ever fucked up|ever messed up
+fucked-up|messed-up
+fucked up|messed up
+fucks up|messes up
+a fuck up|a disaster
+a fuck-up|a disaster
+a fuckup|a disaster
+fuck-up|blunder
+fuckup|blunder
+fuck up|mess up
+fucking with|messing with
+fuckin' with|messing with
+fucked with|messed with
+fucks with|messes with
+fuck with|mess with
+fucking around|messing around
+fuckin' around|messing around
+fucked around|messed around
+fuck around|mess around
+fuck us over|sell us out
+fuck people over|rip people off
+fucking people over|ripping people off
+fuck a bunch of people out of|cheat a bunch of people out of
+fucked that up|messed that up
+fucked things up|messed things up
+you're so fucked|you're so doomed
+we're so fucked|we're so doomed
+I'm so fucked|I'm so doomed
+so fucked.|so messed up.
+so fucked!|so messed up!
+so fucked,|so messed up,
+so fucked?|so messed up?
+fucked us over|sold us out
+
+# ============================================================ dismissals and exclamations
+fuck it|forget it|dang it|darn it
+fuck this|forget this
+fuck that|forget that
+^fuck him|forget him
+^fuck her|forget her
+^fuck them|forget them
+^fuck 'em|forget 'em
+fuck the|forget the
+oh, fuck me|oh, brother
+fuck me|unbelievable
+fuck, yeah|heck, yeah
+fuck yeah|heck yeah|oh yeah
+fuck yes|heck yes|absolutely
+fuck, no|heck, no
+fuck no|heck no|no way
+
+# ============================================================ sex
+dad fucks|Dad sleeps around
+dad fucking|Dad's love life
+fucking each other|sleeping with each other
+fucked each other|slept with each other
+fuck each other|sleep with each other
+ever fucked|ever slept with
+fucking someone|sleeping with someone
+fucking somebody|sleeping with somebody
+fucking your|sleeping with your
+fucking her|sleeping with her
+fucking him|sleeping with him
+two are fucking|two are sleeping together
+('re) fucking ({this,that,him,her,my,your,his})|sleeping with
+sucking and fucking|fooling around
+fuck whoever|sleep with whoever
+(wants to) fuck ({the,a,her,him,me,you})|sleep with
+we fucked ({in,on,at,last,once,twice,before,again})|we slept together
+fucked her|slept with her
+fucked him|slept with him
+fucked your|slept with your
+fucked his|slept with his
+fucked my|slept with my
+fucks things|sleeps with things
+solitary fucks|solitary nights
+
+# ============================================================ insults and nouns
+fuck face|bonehead
+fuckface|bonehead
+fuckhead|bonehead
+fuckwit|halfwit
+fucktard|moron
+fuckboy|player
+fuckery|nonsense
+fuckton|ton
+fuckload|ton
+clusterfuck|disaster
+mindfuck|mind trip
+head fuck|mind trip
+head-fuck|mind trip
+fuck-based|love-based
+sick fuck|pervert|creep
+dumb fuck|dummy
+stupid fuck|idiot
+lucky fuck|lucky dog
+dumb fucks|dummies
+amateur fuck|rank amateur
+poor fuck|poor guy
+crazy fuck|lunatic
+little fuck|little creep
+fat fuck|fatso
+old fuck|old geezer
+alien fuck|alien creep
+you fuck!|you creep!
+you fuck.|you creep.
+you fuck,|you creep,
+you fuck?|you creep?
+{fucknut,fuck nut,fuck-nut}|bonehead
+{fucknuts,fuck nuts,fuck-nuts}|boneheads
+{fuckboi,fuck boi,fuck boy,fuck-boy}|player
+fuck-guy|player
+{mind fuck,mind-fuck}|mind trip
+fuck cave|love cave
+fuck world|love world
+
+motherfucking|
+mother-fucking|
+motherfuckin'|
+motherfuckin|
+, motherfucker|, pal
+, mother fucker|, pal
+, mutha-fucker|, pal
+, muthafucker|, pal
+, muthafucka|, pal
+, mothafucka|, pal
+, motherfucka|, pal
+you motherfucker|you jerk
+you mutha-fucker|you jerk
+you muthafucka|you jerk
+motherfuckers|lowlifes
+mother fuckers|lowlifes
+mutha-fuckers|lowlifes
+muthafuckers|lowlifes
+muthafuckas|lowlifes
+motherfucker|son of a gun
+mother fucker|son of a gun
+mutha-fucker|son of a gun
+muthafucker|son of a gun
+muthafucka|son of a gun
+mothafucka|son of a gun
+motherfucka|son of a gun
+fuckers|jerks
+fucker|jerk
+
+# ============================================================ fucked
+you're fucked|you're in trouble|you're toast
+we're fucked|we're in trouble|we're toast
+I'm fucked|I'm in trouble|I'm toast
+fucked ({a,an})|slept with
+all fucked|all ruined
+fucked it|ruined it
+fucked|hosed|doomed
+
+# ============================================================ fucking as an intensifier
+# Keep the emphasis with a word that fits the slot; drop the word only when nothing fits.
+# set phrases
+^{fucking,fuckin'} shit|dang it
+like {fucking,fuckin'} hell|like heck
+^{fucking,fuckin'} hell|good grief
+^{fucking,fuckin'} finally|at long last
+^{fucking,fuckin'} kill you|I'll kill you
+eat some {fucking,fuckin'} shit|drop dead
+{fucking,fuckin',fuckin} now|right now
+the {fucking,fuckin'} hell|the heck
+the {fucking,fuckin'} same|the exact same
+the {fucking,fuckin'} worst|the absolute worst
+the {fucking,fuckin'} best|the absolute best
+every {fucking,fuckin'}|every single
+single {fucking,fuckin'}|single
+entire {fucking,fuckin'}|whole entire
+of {fucking,fuckin'} nowhere|of absolutely nowhere
+your {fucking,fuckin'} mouth|your big mouth
+none of your {fucking,fuckin'} business|none of your business
+well {fucking,fuckin'} done|very well done
+that {fucking,fuckin'} matters|that really matters
+never {fucking,fuckin'}|never ever
+not a {fucking,fuckin'}|not some
+just a {fucking,fuckin'}|just some
+need a {fucking,fuckin'}|need some
+want a {fucking,fuckin'}|want some
+what a {fucking,fuckin'}|what an absolute
+let's {fucking,fuckin'}|let's
+(then) {fucking,fuckin'}|just
+(something) {fucking,fuckin'}|totally
+pretty {fucking,fuckin'}|really
+so {fucking,fuckin'}|so incredibly
+too {fucking,fuckin'}|way too
+# before a noun: a real idiot, a real big mess, some actual rules, this stupid thing
+# (after the/my/your... the right word depends on the speaker's attitude, so it's dropped)
+an {fucking,fuckin'}|a real
+(a) {fucking,fuckin'} ({week,day,month,year,hour,minute,second,lifetime})|whole
+(a) {fucking,fuckin'}|real
+(some) {fucking,fuckin'}|actual
+({this,that,the}) {fucking,fuckin'} ({thing,things})|stupid
+# name-calling: you total idiot
+(you) {fucking,fuckin'} ({stupid,dumb,little,big,fat,ugly,lazy,crazy,sick,useless,worthless,pathetic,ungrateful,old})|
+(you) {fucking,fuckin'} ({idiot,idiots,moron,morons,coward,cowards,traitor,liar,bastard,bastards,psycho,freak,freaks,loser,losers,jerk,jerks,genius,animal,animals,monster,maniac,lunatic,prick,piece,bitch,asshole,assholes,amateur,amateurs,cocksucker,cocksuckers,cunt,cunts,dick,pussy,twat,wanker,rat,snake,hypocrite})|total
+# after a negative: I don't even care, it's not even mine
+(not) {fucking,fuckin'}|even
+(isn't) {fucking,fuckin'}|even
+(aren't) {fucking,fuckin'}|even
+(wasn't) {fucking,fuckin'}|even
+(weren't) {fucking,fuckin'}|even
+(don't) {fucking,fuckin'}|even
+(doesn't) {fucking,fuckin'}|even
+(didn't) {fucking,fuckin'}|even
+(can't) {fucking,fuckin'}|even
+(won't) {fucking,fuckin'}|even
+# after a subject or a form of "be": I really hate you, it's really incredible
+(I) {fucking,fuckin'}|really
+(we) {fucking,fuckin'}|really
+(they) {fucking,fuckin'}|really
+(he) {fucking,fuckin'}|really
+(she) {fucking,fuckin'}|really
+(it) {fucking,fuckin'}|really
+(is) {fucking,fuckin'}|really
+('s) {fucking,fuckin'}|really
+(are) {fucking,fuckin'}|really
+('re) {fucking,fuckin'}|really
+(am) {fucking,fuckin'}|really
+('m) {fucking,fuckin'}|really
+(was) {fucking,fuckin'}|really
+(were) {fucking,fuckin'}|really
+(be) {fucking,fuckin'}|really
+(been) {fucking,fuckin'}|really
+(you) {fucking,fuckin'}|seriously
+(have) {fucking,fuckin'}|actually
+('ve) {fucking,fuckin'}|actually
+(gonna) {fucking,fuckin'}|totally
+(wanna) {fucking,fuckin'}|totally
+# sentence start: Stupid glass doesn't work.
+^{fucking,fuckin'}.|unbelievable.
+^{fucking,fuckin'}!|unbelievable!
+^{fucking,fuckin'} ({dumb,stupid,new,inhuman,heavy,amazing,awesome,great,brilliant,beautiful,perfect,insane,crazy,ridiculous,unbelievable,incredible,hilarious,disgusting,terrible,horrible,gross,huge,massive,tiny,hot,cold,right,wrong,done,useless,pathetic,genius,weird,nuts,diabolical,magic,magical,spineless})|totally
+^{fucking,fuckin'} ({put,get,go,do,stop,shut,tell,give,move,look,listen,run,leave,help,start,turn,take,make,come,pick,grab,hurry,find,grow,kick,kill,shoot,drive,sit,stay,wait,follow,answer,push,pull,open,close,call,keep,try,say,watch})|just
+^{fucking,fuckin'}|stupid
+# anywhere else (John fucking Smith, a big fucking bubble): drop it
+{fucking,fuckin',fuckin,fucken}|
+
+# ============================================================ fuck (whatever is left)
+oh, fuck!|oh, no!|oh, man!
+oh, fuck.|oh, no.|oh, man.
+oh, fuck,|oh, no,|oh, man,
+ah, fuck!|ah, man!
+ah, fuck.|ah, man.
+aw, fuck!|aw, man!
+aw, fuck.|aw, man.
+oh fuck!|oh no!|oh man!
+oh fuck.|oh no.|oh man.
+oh fuck,|oh no,|oh man,
+wow, fuck|wow, man
+well, fuck.|well, darn.
+^fuck!|dang!|argh!|ugh!
+^fuck.|dang.|ugh.
+^fuck,|dang,|ugh,
+^fuck?|what?
+fuck ({is,was,are,were})|heck
+fuck (and)|hook up
+fuck,|hook up,
+fuck.|hook up.
+fuck!|hook up!
+fuck?|hook up?
+({so,and,but}) fuck|forget
+^fuck|forget
+({that,who}) fucks|sleeps with
+fucks|creeps
+fuck|sleep with
+
+# ============================================================ shit: set phrases
+holy shitballs|holy cow
+ho-lee shit|ho-lee cow
+holy shit|holy cow|holy smokes
+no shit|no kidding
+shit fuck|lowlife
+shit happens|stuff happens
+shit if I know|beats me
+shit out of luck|out of luck
+shit together|act together
+shit's|stuff's
+oh, shit!|oh, no!|oh, man!
+oh, shit.|oh, no.|oh, man.
+oh, shit,|oh, no,|oh, man,
+oh, shit?|oh, no?
+oh shit!|oh no!|oh man!
+oh shit.|oh no.|oh man.
+oh shit,|oh no,|oh man,
+oh shit|oh man
+ah, shit!|ah, man!
+ah, shit.|ah, man.
+aw, shit!|aw, man!
+aw, shit.|aw, man.
+aw, shit,|aw, man,
+well, shit.|well, darn.
+well, shit,|well, darn,
+
+# ============================================================ shit: idioms
+piece of shit fuck|piece of garbage
+piece-of-shit|piece-of-garbage
+piece a shit|piece of garbage
+pile of shit|pile of garbage
+load of shit|load of garbage
+cut the shit|cut it out
+tough shit|tough luck
+what the shit|what the heck
+same old shit|same old stuff
+little shit on your nose|little stuff on your nose
+some shit on your nose|some stuff on your nose
+taking any more shit|taking any more guff
+share of shit|share of guff
+anyone's shit|anyone's guff
+('s) for shit|shot
+({'s,is,it's,are,all,everything,show's}) going to shit|going downhill
+gone to shit|gone downhill
+went to shit|went downhill
+goes to shit|goes downhill
+piece of shit|piece of garbage|piece of trash
+pieces of shit|pieces of garbage
+full of shit|full of it
+like shit|like garbage
+the shit out of|the daylights out of
+in this shit|in this mess
+in deep shit|in deep trouble
+deep shit|deep trouble
+or some dumb shit|or something dumb
+or some shit|or something
+eat my shit|eat my dust
+eat some shit|drop dead
+eating shit|eating dirt
+eats his own shit|eats his own poop
+whatever the shit|whatever the heck
+eat shit|drop dead
+hot shit|hot stuff
+little shit|little brat|little twerp
+ungrateful shit|ungrateful brat
+greedy shit|greedy pig
+talking shit|talking trash
+talkin' shit|talkin' trash
+talk shit|talk trash
+shit-talking|trash-talking
+give me shit|give me grief
+giving me shit|giving me grief
+give a goddamn shit|care
+give a shit|care
+gives a shit|cares
+giving a shit|caring
+gave a shit|cared
+given a shit|cared
+lose my shit|lose my mind
+losing my shit|losing my mind
+lost my shit|lost my mind
+lose his shit|lose his mind
+lose her shit|lose her mind
+lose their shit|lose their minds
+losing his shit|losing his mind
+losing her shit|losing her mind
+lose your shit|lose your mind
+losing your shit|losing your mind
+lost your shit|lost your mind
+losing their shit|losing their minds
+lost their shit|lost their minds
+lost his shit|lost his mind
+lost her shit|lost her mind
+jack and shit|jack and squat
+jack shit|jack squat
+jackshit|jack squat
+do shit|do squat
+know shit|know squat
+tell me shit|tell me squat
+read shit|read squat
+botch shit|botch anything
+ain't shit|ain't squat
+mean shit|mean squat
+worth shit|worth squat
+
+# ============================================================ shit: the literal kind
+shit my pants|wet my pants
+shit our pants|wet our pants
+shit his pants|wet his pants
+shit her pants|wet her pants
+shit your pants|wet your pants
+shit their pants|wet their pants
+I shit you not|I kid you not
+shit myself|wet myself
+shit yourself|wet yourself
+shit himself|wet himself
+shit herself|wet herself
+shit themselves|wet themselves
+shit the bed|wet the bed
+shit an egg|poop an egg
+shit eggs|poop eggs
+quick shit|quick poop
+small shit|small poop
+shitting my pants|wetting my pants
+shitting me|kidding me
+shittin' me|kidding me
+take a shit in|poop in
+a big, old shit|a big, old dump
+a big shit|a big dump
+a huge shit|a huge dump
+a fake shit|a fake dump
+({don't,to,gonna,will,'ll,not}) shit in|poop in
+take a shit|use the bathroom
+taking a shit|using the bathroom
+took a shit|used the bathroom
+gonna shit on|gonna dump on
+to shit on|to dump on
+will shit on|will dump on
+gonna shit|gonna poop
+will shit|will poop
+to shit|to poop
+me shit|me poop
+hadn't shit|hadn't pooped
+fast shit|fast poop
+shit standing up|poop standing up
+scooping shit|scooping poop
+in shit on|in poop on
+({who,whoever}) shit|pooped
+(I) shit|poop
+shit on|dump on
+shitting|pooping
+shittin'|pooping
+shits|poops
+shat|pooped
+dog shit|dog poop
+dogshit|dog poop
+
+# ============================================================ shit: compounds
+bullshitting|kidding
+bullshitter|phony
+bullshit me|lie to me
+bullshit|nonsense|baloney
+horse shit|nonsense
+horseshit|nonsense
+chickenshit|chicken
+apeshit|berserk
+batshit crazy|completely nuts
+batshit|nuts
+dipshits|dummies
+dipshit|dummy|doofus
+dumbshits|dummies
+dumbshit|dummy
+shit-faced|plastered
+shitfaced|plastered
+shit-flinging|poo-flinging
+shit-for-brains|bird-brain
+shit-show|train wreck
+shit show|train wreck
+shitshow|train wreck
+shitstorm|disaster
+shit storm|disaster
+shitheads|knuckleheads
+shithead|knucklehead|bonehead
+shitholes|dumps
+shithole|dump
+shit hole|dump
+shitbag|dirtbag
+shitbird|dirtbag
+shitload|ton
+shitton|ton
+shit ton|ton
+{shit bag,shit-bag}|dirtbag
+{shit bags,shit-bags}|dirtbags
+{shit stain,shit-stain,shit nog}|dirtbag
+shit ({reception,signal,service})|lousy
+shit ({tank,museum,store,sandwich,wasteland,box,pile,heap,town,planet,job,car,day,movie,mood,luck,food,coffee,music,plan,idea})|garbage
+(a) shit|garbage
+shitcanned|axed
+shitcan|ax
+shite|rubbish
+shitless|silly
+shitskis|dangskis
+shitter|toilet
+shittiest|lousiest
+shittier|lousier
+shitty|lousy|crummy
+
+# ============================================================ shit (whatever is left)
+you shit!|you twerp!
+you shit.|you twerp.
+you shit,|you twerp,
+^shit!|dang!|darn!
+^shit.|dang.|darn.
+^shit,|dang,|darn,
+^shit?|what?
+shit|stuff
+
+# ============================================================ censored spellings
+f*cking|
+f*ckin'|
+f*ckin|
+f*cked|hosed
+f*ck|dang
+f**k|dang
+f***|dang
+sh*t|stuff
+s**t|stuff
+
+# ============================================================ safety net
+# Anything not caught above is still muted; --preview marks these lines with !!
+*fuck*|****
+*shit*|****
