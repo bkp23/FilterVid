@@ -85,6 +85,7 @@ python filtervid.py --preview subs_folder    the same, for every .srt in a folde
 | `-p`, `--pad SECONDS` | Extra silence around each muted line, if the subtitle timing is a bit off |
 | `-j`, `--jobs N` | Videos processed at once in a batch (default 2) |
 | `-t`, `--threads N` | Audio encoders run at once, shared by all videos (default: one per CPU thread) |
+| `--no-intro` | Leave out the message at the start of each output `.srt` (a video with nothing to mute then gets no `.srt`) |
 
 While videos are processing, a status line shows each one's progress and the
 time remaining.

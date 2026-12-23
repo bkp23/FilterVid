@@ -22,6 +22,9 @@ the first match wins.  Lines starting with # are comments.  See 1_mute_words.txt
 
 2_subtitle_words.txt (same syntax) is the second pass: milder words that never cause
 muting, cleaned only in the lines 1_mute_words.txt caught, i.e. the ones on screen.
+
+Each output .srt opens with a short message ("FilterVid cleaned 23 lines"), which shows
+that the player is reading it.  --no-intro leaves the message out.
 """
 
 import argparse
@@ -42,6 +45,8 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 VIDEO_EXTS = ('.mkv', '.mp4', '.m4v', '.avi', '.mov', '.webm')
 DEFAULT_MASK = '****'
 MUTE_CHUNK = 50  # mute intervals per ffmpeg volume filter
+INTRO_MS = 3000      # how long the opening message shows
+INTRO_MIN_MS = 1000  # leave it out if the first subtitle allows less time than this
 
 _print_lock = threading.Lock()
 
@@ -182,6 +187,18 @@ def write_srt(path, cues):
     with open(path, 'w', encoding='utf-8', newline='\r\n') as f:
         for n, c in enumerate(cues, 1):
             f.write(f'{n}\n{fmt_time(c.start)} --> {fmt_time(c.end)}\n{c.text}\n\n')
+
+
+def add_intro(cues):
+    """Put the opening message before the cleaned cues (sorted by start time).  It
+    ends early if the first one starts early, and is left out if there's no room."""
+    end = min(INTRO_MS, cues[0].start) if cues else INTRO_MS
+    if end < INTRO_MIN_MS:
+        return cues
+    n = len(cues)
+    text = (f'FilterVid cleaned {n} line{"" if n == 1 else "s"}' if n
+            else 'FilterVid: No cleanup needed')
+    return [Cue(0, end, text)] + cues
 
 
 # ------------------------------------------------------------------ replacement
@@ -693,7 +710,7 @@ class FFmpeg:
 
 # ------------------------------------------------------------------------ jobs
 
-def process(video, srt, out_video, out_srt, swears, pad_ms, ff):
+def process(video, srt, out_video, out_srt, swears, pad_ms, ff, intro=True):
     name = os.path.basename(video)
     try:
         cues = parse_srt(read_text(srt))
@@ -703,12 +720,15 @@ def process(video, srt, out_video, out_srt, swears, pad_ms, ff):
         if not changed:
             log(f'[{name}] no profanity found; copying unchanged')
             shutil.copy2(video, out_video)
+            if intro:
+                write_srt(out_srt, add_intro([]))
             return
         intervals = mute_intervals(changed, pad_ms)
         log(f'[{name}] {len(changed)} lines, muting {len(intervals)} spans...')
         STATUS.start(name)
         ff.mute(video, out_video, intervals, lambda frac: STATUS.update(name, frac))
-        write_srt(out_srt, [Cue(c.start, c.end, new) for c, new in changed])
+        cleaned = [Cue(c.start, c.end, new) for c, new in changed]
+        write_srt(out_srt, add_intro(cleaned) if intro else cleaned)
         log(f'[{name}] done -> {os.path.basename(out_video)}')
     finally:
         STATUS.finish(name)
@@ -724,7 +744,7 @@ def find_subs(video):
     return os.path.join(folder, near[0]) if len(near) == 1 else None
 
 
-def batch(in_dir, out_dir, swears, pad_ms, jobs, threads=None):
+def batch(in_dir, out_dir, swears, pad_ms, jobs, threads=None, intro=True):
     os.makedirs(out_dir, exist_ok=True)
     videos = sorted(os.path.join(in_dir, f) for f in os.listdir(in_dir)
                     if f.lower().endswith(VIDEO_EXTS) and '.partial.' not in f)
@@ -744,7 +764,7 @@ def batch(in_dir, out_dir, swears, pad_ms, jobs, threads=None):
     STATUS.total = len(work)
     failures = 0
     with ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
-        futures = {pool.submit(process, *w, swears, pad_ms, ff): w[0] for w in work}
+        futures = {pool.submit(process, *w, swears, pad_ms, ff, intro): w[0] for w in work}
         for fut, v in futures.items():
             try:
                 fut.result()
@@ -799,6 +819,8 @@ def main():
     ap.add_argument('-t', '--threads', type=int, default=None,
                     help='audio encoders run at once, shared by all videos '
                          f'(default: one per CPU thread, {os.cpu_count()} here)')
+    ap.add_argument('--no-intro', dest='intro', action='store_false',
+                    help='leave out the message at the start of each output .srt')
     a = ap.parse_args()
     for stream in (sys.stdout, sys.stderr):  # subtitles contain characters like ♪
         if hasattr(stream, 'reconfigure'):
@@ -817,7 +839,7 @@ def main():
     if a.preview is not None:
         return preview(a.preview or [os.path.join(SCRIPT_DIR, 'input')], swears)
     if a.batch:
-        return batch(a.batch[0], a.batch[1], swears, pad_ms, a.jobs, a.threads)
+        return batch(a.batch[0], a.batch[1], swears, pad_ms, a.jobs, a.threads, a.intro)
 
     video = a.input or a.video
     if not video:
@@ -826,7 +848,8 @@ def main():
             os.makedirs(in_dir)
             log(f'created {in_dir}: put videos and their .srt files there and run again')
             return 0
-        return batch(in_dir, os.path.join(SCRIPT_DIR, 'output'), swears, pad_ms, a.jobs, a.threads)
+        return batch(in_dir, os.path.join(SCRIPT_DIR, 'output'), swears, pad_ms, a.jobs, a.threads,
+                     a.intro)
     if not os.path.isfile(video):
         sys.exit(f'error: video not found: {video}')
     srt = a.subs or a.srt or find_subs(video)
@@ -837,7 +860,7 @@ def main():
     if os.path.abspath(out) == os.path.abspath(video):
         sys.exit('error: output video is the same file as the input')
     out_srt = a.subs_output or os.path.splitext(out)[0] + '.srt'
-    process(video, srt, out, out_srt, swears, pad_ms, FFmpeg(a.threads))
+    process(video, srt, out, out_srt, swears, pad_ms, FFmpeg(a.threads), a.intro)
     return 0
 
 
